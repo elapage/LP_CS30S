@@ -5,12 +5,13 @@
  * Oct 16, 2026
  */
  
-size(200, 500);
+size(200, 499);
 noStroke();
 
 //first rectangle, has darkest colour
 fill(255, 0, 255);
 rect(0, 0, width, height/5);
+println(height/5);
 
 //second rectangle, appears just below first rectangle
 fill(225, 0, 225);
