@@ -6,6 +6,7 @@
 
 int wrapCircleX;  //used for the circle that wraps
 int bounceCircleX;  //used for the bounces
+int bounceSpeed;    //the direction/speed for the bounce circle
 
 final int CIRCLE_SIZE = 25;
 final int SPEED = 2;
@@ -17,6 +18,8 @@ void setup()
   
   wrapCircleX = 0;
   bounceCircleX = 0;
+  
+  bounceSpeed = SPEED;  //start moving to the right
 }
 
 void draw()
@@ -31,7 +34,7 @@ void draw()
   wrapCircleX += SPEED;  //equivalent: x = x + SPEED
   
   //move the circle to the right
-  bounceCircleX += SPEED;
+  bounceCircleX += bounceSpeed;
   
   //!!!!CHECK!!!! to see if x is past the right boundary
   //(IE x is bigger than width)
@@ -42,12 +45,13 @@ void draw()
   }
   
   //check to see if the second circle is past the
-  //right boundary
-  if (bounceCircleX > width)
+  //right boundary OR the left boundary
+  if (bounceCircleX > width  || bounceCircleX < 0)
   {
     //what does it mean to bounce?
-    bounceCircleX -= SPEED;
+    //the direction (ie our speed variable) flips signs
+    //so that it can subtract or add
+    bounceSpeed *= -1;
   }
-  println(bounceCircleX);
   
 }
